@@ -26,4 +26,9 @@ export default defineConfig([
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
     },
   },
+  {
+    // Funções serverless do Vercel rodam em Node
+    files: ['api/**/*.js'],
+    languageOptions: { globals: globals.node },
+  },
 ])

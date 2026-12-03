@@ -1,4 +1,7 @@
 {
+  "crons": [
+    { "path": "/api/keep-alive", "schedule": "0 12 * * *" }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/|assets/|icons/|favicon\\.svg|og-image\\.jpg|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|sw\\.js|workbox-).*)",

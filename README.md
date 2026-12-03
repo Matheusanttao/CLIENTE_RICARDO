@@ -56,6 +56,15 @@ node scripts/bootstrap-admin.mjs
 - Output: `dist`
 - Rewrites SPA já em `vercel.json`
 - Variáveis: `VITE_APP_URL`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
+- Opcional: `CRON_SECRET` (protege a rota do cron abaixo)
+
+### Supabase não pausar
+
+O plano gratuito do Supabase pausa o projeto depois de alguns dias sem uso.
+O `vercel.json` tem um cron que chama `/api/keep-alive` todo dia às 12:00 UTC
+(9h de Brasília); a rota ([api/keep-alive.js](api/keep-alive.js)) faz uma
+consulta leve no banco. Só roda no deploy de **produção**. Para conferir:
+Vercel → projeto → Settings → Cron Jobs (dá para disparar na mão por lá).
 
 ## Estrutura
 
