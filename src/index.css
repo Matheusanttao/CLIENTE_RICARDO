@@ -18,6 +18,9 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-ring: var(--ring);
+  --color-chart-line: var(--chart-line);
+  --color-delta-good: var(--delta-good);
+  --color-delta-bad: var(--delta-bad);
   --radius-lg: 0.875rem;
   --radius-md: 0.625rem;
   --radius-sm: 0.375rem;
@@ -38,6 +41,10 @@
   --destructive: #c62828;
   --ring: #8bc34a;
   --graphite: #1a1f1c;
+  /* gráficos: o verde da marca é claro demais para linha sobre fundo branco */
+  --chart-line: #4d7c0f;
+  --delta-good: #2e7d32;
+  --delta-bad: #c62828;
   /* Capacitor injeta --safe-area-inset-*; no navegador vale o env() */
   --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
   --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
@@ -58,6 +65,9 @@
   --destructive: #ef5350;
   --ring: #a3e635;
   --graphite: #0a0d0b;
+  --chart-line: #78b31c;
+  --delta-good: #53c556;
+  --delta-bad: #ef5350;
 }
 
 /* brilho verde suave no topo, como na tela de boas-vindas */

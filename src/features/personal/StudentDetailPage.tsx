@@ -26,6 +26,7 @@ import { requireSupabase } from '@/lib/supabase/client'
 import { formatDateBR } from '@/lib/utils'
 import { ANAMNESIS_STATUS_LABEL, ANAMNESIS_STATUS_TONE, STUDENT_STATUS_LABEL, STUDENT_STATUS_TONE } from '@/features/shared/statusLabels'
 import { StudentAccessCard } from '@/features/personal/StudentAccess'
+import { AssessmentComparison } from '@/features/shared/AssessmentComparison'
 
 export function StudentDetailPage() {
   const { id } = useParams()
@@ -354,6 +355,8 @@ export function StudentDetailPage() {
 
       {tab === 'avaliacoes' && (
         <div className="space-y-4">
+          <AssessmentComparison assessments={assessments.data ?? []} />
+
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Nova avaliação</CardTitle>
