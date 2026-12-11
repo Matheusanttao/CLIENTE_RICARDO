@@ -1,0 +1,43 @@
+# Reserva do cron da Vercel (vercel.json → /api/keep-alive às 12:00 UTC).
+# Chama a mesma rota todo dia em outro horário, para o Supabase (plano free)
+# nunca ficar 7 dias sem atividade, mesmo se o cron da Vercel falhar.
+# Se o banco não responder, o job falha e o GitHub manda e-mail avisando.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: '0 21 * * *' # 18h de Brasília (o da Vercel roda às 9h)
+  workflow_dispatch: # rodar na mão: Actions → Supabase keep-alive → Run workflow
+
+permissions:
+  actions: write # para o passo que mantém o agendamento ligado
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Consultar o banco via /api/keep-alive
+        env:
+          KEEP_ALIVE_URL: https://personalricardoneves.com.br/api/keep-alive
+          # Opcional: só precisa se CRON_SECRET for configurado na Vercel.
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          auth=()
+          if [ -n "$CRON_SECRET" ]; then
+            auth=(-H "Authorization: Bearer $CRON_SECRET")
+          fi
+          curl -fsS --retry 3 --retry-all-errors --retry-delay 30 \
+            "${auth[@]}" "$KEEP_ALIVE_URL"
+          echo
+          echo "Supabase ativo"
+
+      # Em repositório público o GitHub desliga agendamentos depois de 60 dias
+      # sem commits. Reativar o workflow pela API zera essa contagem.
+      - name: Manter o agendamento ligado
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method PUT \
+            "repos/${{ github.repository }}/actions/workflows/supabase-keep-alive.yml/enable"
