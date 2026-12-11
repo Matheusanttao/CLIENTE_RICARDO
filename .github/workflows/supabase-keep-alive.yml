@@ -6,7 +6,7 @@ name: Supabase keep-alive
 
 on:
   schedule:
-    - cron: '0 21 * * *' # 18h de Brasília (o da Vercel roda às 9h)
+    - cron: '0 11 * * *' # 8h de Brasília (o da Vercel roda às 9h)
   workflow_dispatch: # rodar na mão: Actions → Supabase keep-alive → Run workflow
 
 permissions:

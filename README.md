@@ -67,7 +67,7 @@ consulta leve no banco. Só roda no deploy de **produção**. Para conferir:
 Vercel → projeto → Settings → Cron Jobs (dá para disparar na mão por lá).
 
 Reserva: o GitHub Actions ([.github/workflows/supabase-keep-alive.yml](.github/workflows/supabase-keep-alive.yml))
-chama a mesma rota todo dia às 21:00 UTC (18h de Brasília). Se o banco não
+chama a mesma rota todo dia às 11:00 UTC (8h de Brasília). Se o banco não
 responder, o job falha e o GitHub avisa por e-mail. Se configurar `CRON_SECRET`
 na Vercel, crie o mesmo secret no GitHub (Settings → Secrets → Actions).
 
